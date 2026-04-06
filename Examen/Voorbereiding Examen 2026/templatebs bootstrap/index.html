@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Grid Template met Header</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="main.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header: Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Jouw Site</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#sectie1">Sectie 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sectie2">Sectie 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sectie3">Sectie 3</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sectie4">Sectie 4</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sectie5">Sectie 5</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content: Bootstrap grid -->
+    <div class="container-fluid py-4">
+        <!-- Sectie 1: Volle breedte -->
+        <section id="sectie1" class="row g-3 mb-4">
+            <div class="col-12">
+                <h1>Dit is sectie 1</h1>
+                <p>Volle breedte content hier.</p>
+            </div>
+        </section>
+
+        <!-- Sectie 2: 2 kolommen -->
+        <section id="sectie2" class="row mb-4 g-3">
+            <div class="col-md-6">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de linkerkant van sectie 2</h2>
+                    <p>Linker kolom content.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de rechterkant van sectie 2</h2>
+                    <p>rechter kolom content.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sectie 3: Volle breedte -->
+        <section id="sectie3" class="row g-3 mb-4">
+            <div class="col-12">
+                <h1>Dit is sectie 3</h1>
+                <p>Volle breedte content hier.</p>
+            </div>
+        </section>
+
+        <!-- Sectie 4: 2 kolommen -->
+        <section id="sectie4" class="row mb-4 g-3">
+            <div class="col-md-6">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de linkerkant van sectie 4</h2>
+                    <p>Linker kolom content.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de rechterkant van sectie 4</h2>
+                    <p>rechter kolom content.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Sectie 5: 2 kolommen -->
+        <section id="sectie5" class="row mb-4 g-3">
+            <div class="col-md-4">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de linkerkant van sectie 5</h2>
+                    <p>Linker kolom content.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de middelste van sectie 5</h2>
+                    <p>middelste kolom content.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="border border-3 border-danger p-3 kader">
+                    <h2>Dit is de rechterkant van sectie 5</h2>
+                    <p>rechter kolom content.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

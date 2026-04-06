@@ -1,0 +1,173 @@
+* {
+  /* Alle elementen krijg 0 margin */
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #e6e6e6;
+  height: 100%;
+  margin: 0;
+}
+
+/* container: centreer en geef wit vlak met vaste max-breedte */
+.container {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 900px;   /* pas aan indien nodig */
+  margin: 20px auto;  /* horizontaal gecentreerd + verticale ruimte */
+  padding: 0;         /* header en footer vullen eigen area */
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  background-color: #fff;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+}
+
+/* header / navigatie */
+header {
+  grid-area: header;
+  background-color: #008693;
+  color: #fff;
+  font-size: 20px;
+  border-radius: 6px 6px 0 0;
+}
+
+header .nav {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+nav {
+  height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  margin: 0;
+  align-items: center;
+}
+
+/* nav items als knoppen */
+nav li a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.06); /* subtiele knopkleur */
+}
+
+/* "logo" link als iets opvallender */
+nav ul li:first-child a {
+  background: rgba(255,255,255,0.06);
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 6px;
+}
+
+/* highlight voor 'Start' (tweede item) - als je liever class gebruikt: voeg .active toe in HTML */
+.active {
+  background: #f04c25;
+}
+
+/* hover-stijl */
+nav li a:hover {
+  filter: brightness(0.95);
+}
+
+/* main content: twee kolommen (tekst + vaste afbeeldingskolom) */
+main {
+  grid-area: main;
+  background-color: #fff;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* titel */
+main h1 {
+  grid-column: 1 / 2;
+  font-size: 2.4em;
+  margin-bottom: 12px;
+}
+
+/* content grid: linkse tekst kolom en rechtse afbeelding kolom */
+.content {
+  grid-column: 1 / 3; /* neem beide kolommen zodat tekst en afbeelding naast elkaar komen */
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  text-align: justify;
+}
+
+/* tekstkolom */
+.text-column {
+  display: block;
+}
+
+/* kleine ruimte tussen secties */
+.text-column section {
+  margin-bottom: 18px;
+}
+
+/* image column: rechts uitlijnen */
+.image-column {
+  display: flex;
+  align-items: flex-start;   /* gebruik center voor verticale centrering */
+  justify-content: flex-end; /* plaats de afbeelding aan de rechterkant */
+}
+
+/* afbeelding: responsief, binnen de kolom */
+.side-image {
+  display: block;
+  width: 100%;
+  max-width: 260px;  /* wees consistent met de 320px kolom; pas aan naar wens */
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* footer */
+footer {
+  grid-area: footer;
+  background-color: #008693;
+  color: #fff;
+  height: 48px;
+  text-align: right;
+  padding: 12px 18px;
+  border-radius: 0 0 6px 6px;
+  font-weight: 700;
+}
+
+/* responsive: op smalle schermen stapelen */
+@media screen and (max-width: 800px) {
+  .container { margin: 10px; max-width: 100%; }
+  main, .content { grid-template-columns: 1fr; }
+  .content { grid-column: 1 / 2; }
+  .image-column { justify-content: center; margin-top: 12px; }
+  .side-image { max-width: 100%; width: 320px; }
+  nav ul { overflow-x: auto; }
+}

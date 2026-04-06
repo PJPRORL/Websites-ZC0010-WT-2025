@@ -1,0 +1,26 @@
+body{
+    background-image: url("./Afbeeldingen/kompas.jpg");
+    background-size:cover;
+}
+
+.Container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.Noord{
+    color: white;
+}
+
+.Oost{
+    color: white;
+}
+
+.Zuid{
+    color: white;
+}
+
+.West{
+    color: white;
+}
